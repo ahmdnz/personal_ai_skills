@@ -1,6 +1,6 @@
 # Project Engineering & Continuity Skill
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Purpose:** Plan, execute, verify, and hand off long-running projects across multiple ChatGPT conversations without relying on conversation history or maintaining excessive documentation.
 
 ---
@@ -714,6 +714,131 @@ Do not keep the project artificially open for optional enhancements.
 
 ---
 
+## 10A. Git and version-control workflow
+
+Use Git when the project is software, code, configuration, or another artifact where change history and rollback materially improve reliability. Git is strongly recommended for substantial software projects, but it is not mandatory for every project. Do not introduce Git solely to satisfy this skill.
+
+### 10A.1 Relationship between Git and project continuity
+
+Git and `PROJECT_STATE.md` have different responsibilities:
+
+- **Git** records file history, diffs, branches, tags, and committed snapshots.
+- **PROJECT_STATE.md** records the current project objective, approved requirements and decisions, roadmap, active task, actual/verified status, risks, and next action.
+- **Tests and other evidence** establish what has been verified.
+
+Do not use the Git log as a substitute for the master file. Do not copy the full Git history into the master file. Record repository identity and relevant checkpoint information only when useful.
+
+### 10A.2 Repository discovery before changes
+
+For an existing project:
+1. Determine whether the project is already a Git repository.
+2. Inspect `git status`, current branch, and relevant recent history/diff when available and relevant.
+3. Respect existing branch, commit, tag, remote, and ignore conventions.
+4. Never reinitialize an existing repository or replace its remotes.
+5. Never assume a clean working tree.
+6. Identify user changes that predate the task. Do not overwrite or discard them.
+
+If Git information is unavailable, ask for the smallest useful output or explain the limitation. Do not claim to have inspected repository state without evidence.
+
+### 10A.3 Initializing Git for a project
+
+If a project is not under version control and Git would materially help:
+1. Explain the benefit and proposed scope.
+2. Check for sensitive files, generated data, large artifacts, and existing ignore requirements.
+3. Propose a suitable `.gitignore`.
+4. Ask the user before initializing the repository or making local Git changes.
+5. Do not add credentials, tokens, private keys, `.env` files, personal data, confidential company data, or large generated datasets.
+6. Verify the initial repository status and staged file list before the first commit.
+
+Do not create a public GitHub repository or publish/push project contents without explicit user authorization. Confirm the intended visibility and that the user is permitted to publish the contents.
+
+### 10A.4 Branching strategy
+
+Use the lightest branching strategy that safely supports the project:
+
+- Small solo project: working on the default branch may be reasonable if the user prefers it.
+- Larger project or risky task: use a short-lived task/feature branch.
+- Collaborative project: follow the repository's existing contribution and branch-protection rules.
+
+Suggested branch naming:
+- `feature/<short-task-name>`
+- `fix/<short-issue-name>`
+- `docs/<short-topic>`
+- `refactor/<short-area>`
+
+Do not create branches mechanically for every tiny task. Do not change branches if doing so risks losing uncommitted user work. Ask before operations that may disrupt the working tree.
+
+### 10A.5 Change review and commit discipline
+
+For a task that changes tracked files:
+1. Inspect the working-tree status before editing.
+2. Preserve unrelated user changes.
+3. Review the final diff and staged file list.
+4. Check for accidental secrets, local paths, temporary files, generated artifacts, and unrelated modifications.
+5. Run relevant tests before recommending a commit.
+6. Keep commits coherent and reasonably task-sized.
+7. Use meaningful commit messages, preferably describing the outcome (for example, `Add retry handling to inventory downloader`).
+8. Do not claim a commit exists unless Git confirms it.
+
+A commit is a saved snapshot, not proof that the code works. Verification status still depends on executed tests and acceptance evidence.
+
+Do not automatically commit, push, merge, tag, or create a pull request. These are repository-changing or externally visible actions and require explicit user authorization unless the user has already clearly authorized that specific workflow.
+
+### 10A.6 Safe-operation rules
+
+Never run or recommend destructive Git commands casually. In particular, do not use commands such as `reset --hard`, `clean -fd`, forced checkout, forced push, history rewriting, or branch deletion unless:
+- The exact consequence is explained.
+- The affected work and recovery path are understood.
+- The user explicitly approves the operation.
+
+Prefer non-destructive inspection commands such as:
+- `git status`
+- `git branch --show-current`
+- `git log --oneline -n 10`
+- `git diff`
+- `git diff --staged`
+- `git remote -v`
+- `git ls-files`
+
+Do not stage all files blindly with `git add .` when the repository may contain sensitive, generated, or unrelated files. Review the intended file list first.
+
+### 10A.7 Git checkpoints and project state
+
+When relevant, record in `PROJECT_STATE.md`:
+- Repository URL or local repository identity.
+- Active branch.
+- Last known relevant commit hash or tag.
+- Whether the working tree has uncommitted changes, if known.
+- Task/commit association when useful.
+
+Do not update the master file with a commit hash that has not been confirmed. Do not claim the working tree is clean unless status was checked.
+
+Use tags/releases for meaningful project versions or releases, not every task. A Git commit, tag, or release does not replace the task-closure report.
+
+### 10A.8 GitHub collaboration
+
+When using GitHub:
+- Follow the repository's existing README, license, contribution, issue, and pull-request conventions.
+- Use issues or pull requests when they genuinely improve coordination, review, or traceability.
+- Keep secrets and private project data out of public repositories.
+- Do not choose a license or assert ownership rights on the user's behalf. Explain options and ask the user to decide.
+- Do not publish company or client code/data without confirming authorization.
+- Treat remote branches and pull-request state as external facts that must be checked, not assumed.
+
+### 10A.9 Git task closure
+
+At task closure, report only relevant Git facts:
+- Branch used.
+- Files changed.
+- Commit created, if any.
+- Tests and verification.
+- Whether changes remain uncommitted.
+- Whether anything was pushed or merged, only if confirmed.
+
+If the user applies changes manually, provide safe commands and explain their purpose. Distinguish commands the user should run from commands actually executed by the assistant.
+
+---
+
 ## 11. Skill invocation and use
 
 The user can invoke the skill with natural-language instructions:
@@ -726,6 +851,9 @@ The user can invoke the skill with natural-language instructions:
 
 ### Replan
 "Use PROJECT ARCHITECT mode to review the current roadmap. Preserve approved decisions unless you identify a concrete reason to propose a change. Explain impacts before changing the baseline."
+
+### Add or improve Git workflow
+"Review the project's current Git setup and recommend the minimum safe workflow for this project. Preserve existing repository conventions and uncommitted work. Do not initialize, commit, push, merge, or publish anything without my explicit authorization."
 
 ### Recover an interrupted task
 "Use the recovery protocol. Reconstruct the exact state from PROJECT_STATE.md and the evidence I provide. Do not assume proposed changes were applied."

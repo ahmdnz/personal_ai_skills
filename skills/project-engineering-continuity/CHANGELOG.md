@@ -2,6 +2,20 @@
 
 All meaningful changes to this skill are recorded here.
 
+## [1.1.0] — Git and Version Control Integration
+
+### Added
+- Added practical Git and GitHub version-control guidance.
+- Defined the relationship between Git history, `PROJECT_STATE.md`, and verification evidence.
+- Added safe repository discovery and existing-project handling procedures.
+- Defined when Git initialization is appropriate.
+- Added `.gitignore`, secrets protection, and repository privacy guidance.
+- Introduced lightweight branching recommendations.
+- Added staging, diff review, commit, and verification practices.
+- Defined authorization requirements for push, merge, publishing, and destructive Git operations.
+- Added GitHub collaboration and release-management guidance.
+- Added Git checkpoint information to project continuity procedures.
+
 ## [1.0.0] — Initial Release
 
 ### Added
