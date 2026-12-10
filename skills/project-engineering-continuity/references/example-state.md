@@ -82,3 +82,19 @@ A small, illustrative project showing a filled-in `PROJECT_STATE.md` and a light
 > **Next:** finish T02 after the duplicates question is answered. Starter prompt below.
 
 Note how the closure separates proposed from applied, names what is untested, and refuses to mark the task `VERIFIED` early.
+
+## Non-software excerpt (thesis chapter)
+
+Same file, different evidence. Only the sections that differ are shown.
+
+```markdown
+## 7. Roadmap (lite)
+| Task | Title | Acceptance criteria | Status |
+|---|---|---|---|
+| P1-M3-T01 | Rewrite chapter 3 (methods) | Every method step cites a source; figures numbered; supervisor's three comments addressed | APPLIED |
+
+## 8. Current execution state (lite)
+- Active task: P1-M3-T01, APPLIED. Text is in `thesis/ch3.tex`; my read-through and citation check are done, so it is ready for review.
+- Waiting on: supervisor's review (sent 2026-03-10). Until she confirms, the task stays below VERIFIED.
+- Next action: start P1-M4-T01 (results chapter) while waiting.
+```

@@ -114,15 +114,15 @@ At task closure, report as applicable: source inputs and data scope; agreed rule
 
 ## 11. Mandatory safeguards
 
-- Never invent business rules or infer approval from data patterns.
-- Never silently drop rows or columns.
-- Never replace missing values with zero without an approved rule.
-- Never treat a failed parse as a valid default.
-- Never assume JSON is flat, or that a workbook has one relevant sheet.
-- Never overwrite source data without explicit approval.
-- Never expose confidential source records unnecessarily.
-- Never call data clean or valid without stating the checks performed.
-- Preserve enough provenance to explain where prepared records came from.
+These are the failure modes that make prepared data look right while being wrong. Silent row loss and zero-filling are covered in sections 5 and 7, so they are not repeated here.
+
+- Never invent business rules or infer approval from data patterns. The data shows what is there, not what the business decided.
+- Never treat a failed parse as a valid default. A technical failure carries no business meaning.
+- Never assume JSON is flat or that a workbook has one relevant sheet. Structure decides the record grain.
+- Never overwrite source data without explicit approval. Without the original, no later error can be traced.
+- Never expose confidential source records unnecessarily. Share summaries, not rows.
+- Never call data clean or valid without stating the checks performed. "Clean" with no checks behind it cannot be verified.
+- Preserve enough provenance to explain where each prepared record came from.
 - If an unresolved rule materially affects correctness, ask before applying it.
 
 **Final rule:** preserve meaning and traceability before convenience. A smaller or cleaner output is not an improvement if it silently changes business meaning or loses records.
