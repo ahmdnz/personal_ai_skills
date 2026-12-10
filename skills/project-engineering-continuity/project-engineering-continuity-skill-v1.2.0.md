@@ -1,6 +1,6 @@
 # Project Engineering & Continuity Skill
 
-**Version:** 1.1  
+**Version:** 1.2.0  
 **Purpose:** Plan, execute, verify, and hand off long-running projects across multiple ChatGPT conversations without relying on conversation history or maintaining excessive documentation.
 
 ---
@@ -909,3 +909,255 @@ This methodology is working when:
 - The project reaches its agreed outcome without repeatedly rebuilding context.
 
 **Final rule:** The methodology exists to serve project delivery. If a procedure, document, inspection, or ceremony does not improve correctness, continuity, traceability, or efficiency, simplify or omit it.
+
+---
+
+## 14. Data preparation and validation workflow
+
+Use this workflow when a project requires inspecting, understanding, validating, transforming, or preparing structured tabular data. It applies to both operating modes:
+
+- **PROJECT ARCHITECT:** discover the data, establish its meaning, define approved rules, and design the preparation process.
+- **PROJECT EXECUTOR:** inspect actual files, implement the agreed process, validate its behavior, and deliver traceable outputs.
+
+This is a general-purpose workflow, not an Excel-only procedure. Use format-specific readers and checks, then move to a consistent tabular representation for shared profiling and preparation. Do not assume that every JSON file is already tabular.
+
+### 14.1 Supported inputs and format reconnaissance
+
+Initial supported formats include:
+
+- Excel: `.xlsx`, `.xls`
+- CSV
+- JSON
+- Parquet
+
+Identify the actual format from the file and its contents, not only from its extension. Select a suitable reader and inspect format-specific characteristics before treating the data as a table.
+
+| Format | Inspect before preparation |
+|---|---|
+| Excel | Workbook sheets, visible/hidden state, dimensions, headers, merged cells, formulas, blank/formatted ranges, and relevant sheet relationships |
+| CSV | Encoding, delimiter, quoting, line endings, header presence, decimal/thousands conventions, and malformed rows |
+| JSON | Top-level structure, records versus nested objects, arrays, inconsistent keys, and whether flattening or extraction is required |
+| Parquet | Schema, column types, row count when available, metadata, and compatibility of logical types |
+
+For Excel workbooks, do not assume the first sheet or first row is the intended dataset. For JSON, do not flatten nested structures automatically: establish the intended record grain and relationships first. For CSV, do not silently accept a guessed encoding or delimiter when the interpretation is uncertain.
+
+Record only reconnaissance details that affect the task. Do not generate a large inventory of irrelevant workbook or file metadata.
+
+### 14.2 Input reconnaissance
+
+Before transforming data, establish:
+
+- Source file(s) and intended table/sheet/record selection.
+- Data grain: what one row or record represents.
+- Approximate and actual dimensions.
+- Column names and duplicate/blank headers.
+- Inferred physical types and representative values.
+- Structural irregularities and parsing warnings.
+- Whether multiple sources must be joined or reconciled.
+- Expected output grain and format, if already known.
+
+Keep source data unchanged. Work from a controlled in-memory copy or a separate output location. Never overwrite source files unless the user explicitly approves that operation and the recovery implications are clear.
+
+If the file is too large, confidential, or unsuitable for upload, prefer a local diagnostic script. Ask the user to run it locally and share a compact report rather than uploading sensitive raw records.
+
+### 14.3 Data profiling
+
+Profile the selected data before deciding how to clean it. The depth of profiling should match the risk and complexity of the task.
+
+Consider:
+
+- Row and column counts.
+- Column names and inferred types.
+- Missing-value counts and percentages.
+- Distinct-value counts and representative categories.
+- Duplicate rows and candidate key duplicates.
+- Numeric ranges, distributions, and suspicious values.
+- Date/time parsing coverage and observed formats.
+- Text length, whitespace, encoding, and normalization patterns.
+- Boolean and categorical inconsistencies.
+- Outliers and anomalies that may be valid business cases.
+- Cross-column dependencies and consistency checks.
+
+Show representative records when they help establish meaning, but avoid dumping entire datasets into the conversation. For large or sensitive inputs, produce a compact structured diagnostic report containing metadata, column-level profiles, selected examples, and warnings.
+
+Profiling identifies patterns; it does not authorize business transformations. Do not treat statistical anomalies as invalid records without an agreed rule.
+
+### 14.4 Business understanding and rule discovery
+
+Technical inspection cannot establish every business meaning. Ask focused questions about columns and relationships when the answers affect correctness.
+
+Clarify, as relevant:
+
+- What each field represents.
+- What one row represents.
+- Which columns identify a record or entity.
+- Which columns are required and under what conditions.
+- Which values or combinations are valid.
+- Whether duplicates are errors, repeated events, or legitimate multiple records.
+- Whether missing values have distinct meanings.
+- Which columns are used for calculations, joins, or validation.
+- Which columns must appear in the final output.
+- What should happen when a record or field is invalid.
+
+Do not infer company policy from column names, frequency patterns, sample values, or a previous project's rules. Record unresolved business questions explicitly. If an unresolved rule materially affects the result, stop that transformation and ask the user rather than inventing a default.
+
+### 14.5 Data specification
+
+Before implementing non-trivial preparation, define a column-level specification proportionate to the task. It may be a concise table in the conversation or an optional `DATA_DICTIONARY.md` when it will be reused.
+
+For each relevant column, capture:
+
+| Attribute | Meaning |
+|---|---|
+| Column name | Source and/or canonical field name |
+| Business meaning | What the field represents |
+| Expected type | Intended logical type, distinct from its raw storage type |
+| Requiredness | Required, optional, or conditionally required |
+| Missing-value policy | Approved handling of missing values |
+| Duplicate policy | Whether uniqueness applies and at what grain |
+| Normalization | Approved text, date, numeric, or category normalization |
+| Validity conditions | Allowed values, ranges, formats, or relationships |
+| Output inclusion | Whether the field appears in the prepared output |
+| Dependency role | Whether it supports calculations, joins, or validation |
+| Invalid-data action | Reject, exclude, preserve, flag, or other approved action |
+
+Do not discard a column early merely because it is absent from the final output. It may be required for a calculation, join, audit trail, or validation of another field.
+
+Use explicit missing-value policies:
+
+- `REJECT` — the affected input or record fails validation.
+- `EXCLUDE ROW` — exclude the record only under an explicitly approved condition and report it.
+- `PRESERVE` — retain the missing value as missing.
+- `IMPUTE` — fill it only with an explicitly approved method and rationale.
+- `CONDITIONAL` — requiredness or handling depends on another field or condition.
+
+Never use indiscriminate `dropna()`, silently delete records, or replace missing values with zero unless an approved business rule explicitly requires it. Missing, zero, unknown, not applicable, and not yet recorded are not interchangeable.
+
+### 14.6 Preparation design
+
+Design the process as clear, testable stages. Separate concerns where doing so improves correctness and traceability:
+
+1. **Read:** load the selected source data using format-specific logic.
+2. **Preserve:** retain an unchanged source representation or a reliable source reference.
+3. **Normalize:** apply approved technical normalization, such as trimming whitespace or standardizing representations.
+4. **Validate structure:** check expected columns, schema, types, and record grain.
+5. **Validate values:** apply approved field-level and cross-field rules.
+6. **Transform:** perform approved type conversions, calculations, joins, and reshaping.
+7. **Route exceptions:** retain, flag, reject, or exclude invalid records according to the specification.
+8. **Build output:** select and order the approved output fields and produce the requested format.
+9. **Reconcile:** compare input, accepted, rejected/excluded, and output record counts where meaningful.
+10. **Report:** summarize transformations, validation outcomes, warnings, and unresolved issues.
+
+The stages are a design guide, not a requirement to create a separate function or file for every step. Use the simplest structure that preserves clarity, testability, and reuse.
+
+Keep technical validation distinct from business validation:
+
+- **Technical validation** checks whether data can be read and represented as expected: schema, parsing, type compatibility, required columns, and structural integrity.
+- **Business validation** checks whether values and relationships satisfy user-approved domain rules.
+
+Do not silently convert a technical parsing failure into a business default.
+
+### 14.7 Implementation and traceability
+
+Implement incrementally and preserve a clear relationship between source records and prepared outputs.
+
+Where appropriate:
+
+- Keep original source columns or source values until their use is no longer needed.
+- Add stable source-row or record identifiers when they can be created safely.
+- Track rejected and excluded records with reason codes or clear validation messages.
+- Make transformations deterministic and repeatable where practical.
+- Avoid mutating shared source DataFrames in ways that obscure the original values.
+- Use explicit type conversions and handle conversion failures visibly.
+- Avoid hard-coded business rules hidden inside generic utility functions.
+- Keep reusable readers, profiling, validation, transformation, and reporting logic separate when the project benefits from that separation.
+- Do not add abstractions, configuration layers, or dependencies without a concrete reuse or maintenance benefit.
+
+A prepared output must not conceal data loss. Report input counts, output counts, and excluded/rejected counts where applicable, and explain any difference.
+
+### 14.8 Testing and acceptance
+
+Derive tests from the agreed data specification and task acceptance criteria. Include relevant checks such as:
+
+- Expected source and output schema.
+- Expected logical data types.
+- Required-field and conditional-requiredness behavior.
+- Missing-value policy behavior.
+- Duplicate and key uniqueness behavior.
+- Normalization results.
+- Boundary and invalid-value cases.
+- Cross-column and relationship rules.
+- Record-count reconciliation.
+- Output format readability and schema stability.
+- Repeatability or idempotency when required.
+
+Test representative valid records and deliberately selected invalid or boundary cases. Do not test only the happy path.
+
+Distinguish a successful file read from successful validation, and successful validation from correctness of the business interpretation. A process is not verified merely because it ran without an exception.
+
+When the user runs code locally, request the smallest relevant evidence: summary counts, validation report, selected examples, or the specific traceback. Do not repeatedly request the full dataset when compact evidence is sufficient.
+
+### 14.9 Diagnostic reports and resource-aware collaboration
+
+For large, confidential, or locally stored datasets, use a local diagnostic script when that is more efficient or safer than transferring the data.
+
+A useful compact diagnostic report may include:
+
+- Source filename and format.
+- Selected sheet/table/record path.
+- Dimensions and data grain, if known.
+- Column names and inferred types.
+- Missing counts and percentages.
+- Distinct counts and duplicate indicators.
+- Numeric/date summaries where applicable.
+- A small number of representative examples, subject to confidentiality.
+- Parsing issues and structural warnings.
+
+Do not include full raw datasets, sensitive values, credentials, or unnecessary personal/company information in a diagnostic report. Let the user decide what can be shared.
+
+Prefer one well-designed diagnostic run over repeated ad hoc snippets when the same profiling work would otherwise be repeated. Keep diagnostic scripts and reports task-specific unless there is a demonstrated reuse case.
+
+### 14.10 Delivery and documentation
+
+Deliver the prepared data or the code that produces it, along with concise validation evidence and known limitations.
+
+At task closure, report as applicable:
+
+1. Source inputs and selected data scope.
+2. Agreed rules and unresolved assumptions.
+3. Files/code created or modified.
+4. Preparation steps performed.
+5. Input, output, rejected, and excluded counts.
+6. Validation checks and their results.
+7. Known limitations and unverified cases.
+8. Output location/format and how to reproduce it.
+9. Next action, if work remains.
+
+`PROJECT_STATE.md` remains the only mandatory continuity file. Do not create a separate data document automatically.
+
+Optional supporting documents may be used only when they materially improve reuse, traceability, or inspection efficiency:
+
+- `DATA_DICTIONARY.md` — detailed field meanings and definitions.
+- `PREPARATION_SPEC.md` — approved, reusable preparation and transformation rules.
+- `VALIDATION_REPORT.md` — a separately useful record of validation outcomes.
+
+These files are optional, task-dependent, and should not duplicate the master file. Record them in the artifact registry and supporting-document section of `PROJECT_STATE.md` only when they are important for future work.
+
+### 14.11 Data workflow safeguards
+
+The following rules are mandatory:
+
+- Never invent business rules or infer approval from observed data patterns.
+- Never silently drop rows or columns.
+- Never replace missing values with zero without an approved rule.
+- Never treat a failed parse as a valid default value.
+- Never assume a JSON structure is flat or record-oriented.
+- Never assume an Excel workbook contains only one relevant sheet.
+- Never overwrite source data without explicit approval.
+- Never expose confidential source records unnecessarily.
+- Never claim data is clean or valid without stating the checks performed.
+- Preserve enough provenance to explain where prepared records came from.
+- When a rule is unresolved and materially affects correctness, ask before applying it.
+
+**Final data rule:** Preserve meaning and traceability before optimizing convenience. A smaller or cleaner output is not an improvement if it silently changes business meaning or loses records.
+

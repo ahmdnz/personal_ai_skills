@@ -2,6 +2,21 @@
 
 All meaningful changes to this skill are recorded here.
 
+## [1.2.0] — General-Purpose Data Preparation and Validation
+
+### Added
+- Added a general-purpose tabular-data preparation and validation workflow that applies to both Project Architect and Project Executor modes.
+- Defined initial support and format-specific reconnaissance for Excel (`.xlsx`, `.xls`), CSV, JSON, and Parquet inputs.
+- Added input reconnaissance and data-profiling guidance covering structure, types, missingness, duplicates, distributions, anomalies, and representative records.
+- Added business-rule discovery and a column-level data specification covering meaning, requiredness, missing-value policy, duplicate policy, normalization, validity, output inclusion, dependencies, and invalid-data actions.
+- Defined explicit missing-value policies: `REJECT`, `EXCLUDE ROW`, `PRESERVE`, `IMPUTE`, and `CONDITIONAL`.
+- Added staged preparation guidance separating reading, preservation, normalization, structural validation, value validation, transformation, exception handling, output generation, reconciliation, and reporting.
+- Distinguished technical validation from business validation.
+- Added traceability, record-count reconciliation, testing, and acceptance guidance for prepared data.
+- Added resource-aware local diagnostics for large or confidential datasets.
+- Defined optional `DATA_DICTIONARY.md`, `PREPARATION_SPEC.md`, and `VALIDATION_REPORT.md` artifacts while retaining `PROJECT_STATE.md` as the only mandatory continuity file.
+- Added safeguards against silent row/column loss, unsupported imputation, invented business rules, and unintended source-data overwrites.
+
 ## [1.1.0] — Git and Version Control Integration
 
 ### Added

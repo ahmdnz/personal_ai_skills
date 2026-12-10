@@ -29,7 +29,7 @@ Each skill has its own directory and its own version history.
 
 | Skill | Description | Current Version |
 |---|---|---|
-| Project Engineering & Continuity | A methodology for planning, executing, verifying, and maintaining continuity across long-running projects and multiple AI conversations. | 1.1.0 |
+| Project Engineering & Continuity | A methodology for planning, executing, verifying, and maintaining continuity across long-running projects and multiple AI conversations, with a general-purpose workflow for tabular-data reconnaissance, profiling, specification, preparation, and validation. | 1.2.0 |
 
 The current version of each skill is maintained in its respective `SKILL.md` file.
 
@@ -72,6 +72,7 @@ For example:
 
 - `project-engineering-continuity-v1.0.0`
 - `project-engineering-continuity-v1.1.0`
+- `project-engineering-continuity-v1.2.0`
 
 The version of another skill does not need to change when Project Engineering & Continuity is updated.
 
@@ -90,12 +91,13 @@ If the AI environment supports custom skill installation, the skill can be insta
 
 When improving an existing skill:
 
-1. Modify only the relevant skill's `SKILL.md`.
-2. Update that skill's `CHANGELOG.md`.
-3. Review the changes.
-4. Commit the changes to Git.
-5. Create a new skill-specific version tag.
-6. Push the commit and tag to GitHub.
+1. Inspect the relevant skill's `SKILL.md`, its `CHANGELOG.md`, and the root `README.md`.
+2. Modify only the relevant skill's `SKILL.md` unless another file is explicitly affected.
+3. Update that skill's `CHANGELOG.md` and update the root `README.md` when its current version or description changes.
+4. Review the complete diff and run appropriate checks.
+5. Commit the changes to Git.
+6. Create a new skill-specific annotated version tag.
+7. Push the commit and tag to GitHub only after explicit authorization.
 
 Do not increment the version of unrelated skills.
 
@@ -112,4 +114,3 @@ Do not increment the version of unrelated skills.
 ## Repository
 
 GitHub: [https://github.com/ahmdnz/project-engineering-continuity](https://github.com/ahmdnz/personal_ai_skills)
-
