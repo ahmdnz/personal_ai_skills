@@ -2,19 +2,23 @@
 
 A centralized collection of reusable AI skills, workflows, and operating methodologies.
 
-This repository is intended to maintain, organize, improve, and version-control skills independently, while keeping them accessible from one place.
+This repository maintains, organizes, improves, and version-controls multiple skills independently while keeping them accessible from one place.
 
 ## Repository Structure
 
 ```text
-project-engineering-continuity/
+personal_ai_skills/
 │
 ├── README.md
 │
 └── skills/
     ├── project-engineering-continuity/
     │   ├── SKILL.md
-    │   └── CHANGELOG.md
+    │   ├── CHANGELOG.md
+    │   └── references/
+    │       ├── git.md
+    │       ├── data-prep.md
+    │       └── example-state.md
     │
     ├── python-data-analysis/
     │   ├── SKILL.md
@@ -23,19 +27,21 @@ project-engineering-continuity/
     └── ...
 ```
 
-Each skill has its own directory and its own version history.
+Each skill has its own directory and independent version history.
+
+A skill may contain additional reference files when its architecture requires modular instructions. These files belong to that skill and are versioned together with it.
 
 ## Available Skills
 
 | Skill | Description | Current Version |
 |---|---|---|
-| Project Engineering & Continuity | A methodology for planning, executing, verifying, and maintaining continuity across long-running projects and multiple AI conversations, with a general-purpose workflow for tabular-data reconnaissance, profiling, specification, preparation, and validation. | 1.2.0 |
+| Project Engineering & Continuity | A methodology for planning, executing, verifying, and maintaining continuity across long-running projects and multiple AI conversations. Uses a modular core with optional references for Git, data preparation, and worked examples. | 2.0.0 |
 
-The current version of each skill is maintained in its respective `SKILL.md` file.
+The current version of each skill is maintained through its `SKILL.md`, `CHANGELOG.md`, and corresponding Git release tag.
 
 ## Versioning Strategy
 
-This repository uses independent versioning for each skill.
+This repository uses independent Semantic Versioning for each skill.
 
 A change to one skill does not require changing the version number of another skill.
 
@@ -45,11 +51,13 @@ Each released skill version is identified by a Git tag using this naming convent
 <skill-name>-v<major>.<minor>.<patch>
 ```
 
-For example:
+Examples:
 
 ```text
 project-engineering-continuity-v1.0.0
 project-engineering-continuity-v1.1.0
+project-engineering-continuity-v1.2.0
+project-engineering-continuity-v2.0.0
 python-data-analysis-v1.0.0
 excel-data-validation-v1.0.0
 ```
@@ -58,7 +66,7 @@ excel-data-validation-v1.0.0
 
 This repository follows Semantic Versioning:
 
-- **Major:** Significant changes that may break compatibility with previous versions.
+- **Major:** Significant architectural, structural, or behavioral changes that may affect compatibility or how a skill is installed or used.
 - **Minor:** New capabilities or substantial improvements that remain compatible with the existing approach.
 - **Patch:** Corrections, clarifications, and small improvements that do not materially change the skill's behavior.
 
@@ -73,6 +81,7 @@ For example:
 - `project-engineering-continuity-v1.0.0`
 - `project-engineering-continuity-v1.1.0`
 - `project-engineering-continuity-v1.2.0`
+- `project-engineering-continuity-v2.0.0`
 
 The version of another skill does not need to change when Project Engineering & Continuity is updated.
 
@@ -82,22 +91,34 @@ Never move or overwrite a published version tag. Create a new version tag for ev
 
 1. Open the relevant skill directory.
 2. Read its `SKILL.md` file.
-3. Use the skill instructions in the appropriate AI environment.
-4. Refer to its `CHANGELOG.md` when you need to understand what changed between versions.
+3. Follow its instructions in the appropriate AI environment.
+4. Read additional reference files when the main skill instructs you to do so.
+5. Refer to its `CHANGELOG.md` to understand changes between versions.
 
-If the AI environment supports custom skill installation, the skill can be installed through that mechanism. Otherwise, its file can be attached or its instructions can be provided directly in a conversation.
+**Important for modular skills:** Keep the complete skill directory together when installing, distributing, or attaching it. Do not separate the main `SKILL.md` from its required reference files.
+
+For Project Engineering & Continuity:
+
+- `SKILL.md` contains the core operating methodology.
+- `references/git.md` contains optional Git and version-control guidance.
+- `references/data-prep.md` contains optional data preparation and validation guidance.
+- `references/example-state.md` provides a worked example of project continuity documentation.
+
+If the AI environment supports custom skill installation, use its supported installation mechanism with the complete skill package. Otherwise, provide the complete directory or package rather than only the main file.
 
 ## Updating a Skill
 
 When improving an existing skill:
 
-1. Inspect the relevant skill's `SKILL.md`, its `CHANGELOG.md`, and the root `README.md`.
-2. Modify only the relevant skill's `SKILL.md` unless another file is explicitly affected.
-3. Update that skill's `CHANGELOG.md` and update the root `README.md` when its current version or description changes.
-4. Review the complete diff and run appropriate checks.
-5. Commit the changes to Git.
-6. Create a new skill-specific annotated version tag.
-7. Push the commit and tag to GitHub only after explicit authorization.
+1. Inspect the current skill files and its `CHANGELOG.md`.
+2. Understand the requested change and determine the appropriate version increment.
+3. Modify only the relevant skill unless another skill is explicitly affected.
+4. Update its `CHANGELOG.md`.
+5. Update the root `README.md` when the skill's current version, description, or structure changes.
+6. Review the complete diff and run appropriate checks.
+7. Commit the changes to Git.
+8. Create a new skill-specific annotated version tag.
+9. Push the commit and tag to GitHub only after explicit authorization.
 
 Do not increment the version of unrelated skills.
 
@@ -106,6 +127,8 @@ Do not increment the version of unrelated skills.
 - One central repository for reusable AI skills.
 - Independent versioning for every skill.
 - Clear separation between different skills.
+- Modular instructions when they improve relevance and reduce unnecessary context.
+- Complete skill packages with their required references.
 - Historical versions preserved through Git.
 - Meaningful change records.
 - No unnecessary documentation or duplicated historical files.
@@ -113,4 +136,4 @@ Do not increment the version of unrelated skills.
 
 ## Repository
 
-GitHub: [https://github.com/ahmdnz/project-engineering-continuity](https://github.com/ahmdnz/personal_ai_skills)
+GitHub: [personal_ai_skills](https://github.com/ahmdnz/personal_ai_skills)

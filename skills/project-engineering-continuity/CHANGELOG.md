@@ -2,20 +2,41 @@
 
 All meaningful changes to this skill are recorded here.
 
+## [2.0.0] — Modular Skill Architecture
+
+### Changed
+- Reorganized the skill from a primarily self-contained instruction file into a modular architecture with a compact core and optional reference modules.
+- Updated the skill package identifier to `project-continuity`.
+- Established selective reference loading so specialized instructions are consulted only when relevant.
+- Separated specialized workflows from the core project continuity methodology.
+
+### Added
+- Added `references/git.md` for Git and version-control procedures.
+- Added `references/data-prep.md` for general-purpose tabular-data preparation and validation.
+- Added `references/example-state.md` as a worked example of `PROJECT_STATE.md` and task closure.
+- Added explicit guidance in the main skill identifying when each optional reference should be consulted.
+
+### Preserved
+- Retained the ARCHITECT and EXECUTOR operating modes.
+- Preserved the project hierarchy, task lifecycle, evidence-based status reporting, and approval gates.
+- Retained `PROJECT_STATE.md` as the only mandatory project continuity file.
+- Preserved selective inspection, task closure, recovery, starter-prompt, and project-completion procedures.
+- Retained the principles of user control, minimal documentation, and no invented business rules.
+
 ## [1.2.0] — General-Purpose Data Preparation and Validation
 
 ### Added
-- Added a general-purpose tabular-data preparation and validation workflow that applies to both Project Architect and Project Executor modes.
-- Defined initial support and format-specific reconnaissance for Excel (`.xlsx`, `.xls`), CSV, JSON, and Parquet inputs.
-- Added input reconnaissance and data-profiling guidance covering structure, types, missingness, duplicates, distributions, anomalies, and representative records.
-- Added business-rule discovery and a column-level data specification covering meaning, requiredness, missing-value policy, duplicate policy, normalization, validity, output inclusion, dependencies, and invalid-data actions.
+- Added a general-purpose tabular-data preparation and validation workflow applicable to both ARCHITECT and EXECUTOR modes.
+- Defined format-specific reconnaissance for Excel (`.xlsx`, `.xls`), CSV, JSON, and Parquet.
+- Added input reconnaissance and data profiling guidance.
+- Added business-rule discovery and column-level data specification.
 - Defined explicit missing-value policies: `REJECT`, `EXCLUDE ROW`, `PRESERVE`, `IMPUTE`, and `CONDITIONAL`.
-- Added staged preparation guidance separating reading, preservation, normalization, structural validation, value validation, transformation, exception handling, output generation, reconciliation, and reporting.
+- Added staged preparation guidance covering reading, preservation, normalization, validation, transformation, exception handling, output generation, reconciliation, and reporting.
 - Distinguished technical validation from business validation.
-- Added traceability, record-count reconciliation, testing, and acceptance guidance for prepared data.
+- Added traceability, testing, and acceptance guidance for prepared data.
 - Added resource-aware local diagnostics for large or confidential datasets.
 - Defined optional `DATA_DICTIONARY.md`, `PREPARATION_SPEC.md`, and `VALIDATION_REPORT.md` artifacts while retaining `PROJECT_STATE.md` as the only mandatory continuity file.
-- Added safeguards against silent row/column loss, unsupported imputation, invented business rules, and unintended source-data overwrites.
+- Added safeguards against silent row or column loss, unsupported imputation, invented business rules, and unintended source-data overwrites.
 
 ## [1.1.0] — Git and Version Control Integration
 
@@ -34,7 +55,7 @@ All meaningful changes to this skill are recorded here.
 ## [1.0.0] — Initial Release
 
 ### Added
-- Introduced Project Architect and Project Executor operating modes.
+- Introduced ARCHITECT and EXECUTOR operating modes.
 - Defined the project hierarchy: Project → Phase → Milestone → Task → Chat Session.
 - Established `PROJECT_STATE.md` as the mandatory project continuity file.
 - Defined project startup, task execution, verification, and handoff procedures.
