@@ -2,6 +2,32 @@
 
 All meaningful changes to this skill are recorded here.
 
+## [2.1.0] — Adaptive Project Workflow and State Template
+
+### Added
+- Added adaptive project tiers: Lite and Standard, allowing the workflow to scale with project size and complexity.
+- Added `references/state-template.md` as a dedicated template for creating `PROJECT_STATE.md`.
+- Added explicit guidance for adopting existing projects that do not yet have a continuity state file.
+- Added environment-aware execution guidance for direct-access, chat-only, and mixed working environments.
+- Added explicit mappings of the task lifecycle to software, firmware, hardware, document, research, and data projects.
+
+### Changed
+- Introduced a proportionality rule to prevent unnecessary project-management overhead on small or self-contained tasks.
+- Refined mode selection and execution guidance to account for project maturity and the existence of an approved roadmap.
+- Clarified how Lite projects simplify planning, state-file maintenance, and task closure.
+- Improved `PROJECT_STATE.md` maintenance guidance, including a practical size target and rules for managing completed milestones.
+- Updated the skill description to clarify when the skill should and should not be activated.
+
+### Preserved
+- Retained the modular architecture introduced in v2.0.0.
+- Retained ARCHITECT and EXECUTOR modes.
+- Preserved the project hierarchy and evidence-based task lifecycle.
+- Preserved `PROJECT_STATE.md` as the single mandatory continuity file.
+- Retained the optional Git, data-preparation, and worked-example references.
+- Preserved change control, recovery, task closure, and starter-prompt procedures.
+
+---
+
 ## [2.0.0] — Modular Skill Architecture
 
 ### Changed
